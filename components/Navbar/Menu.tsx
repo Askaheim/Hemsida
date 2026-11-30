@@ -149,30 +149,32 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
                 </button>
 
                 {isOpen && link.children && (
-                  <div
-                    className={cn(
-                      'bg-primary-100 border-primary-400/15 absolute top-full left-0 z-40 mt-2 min-w-56 rounded-md border py-2 shadow-lg',
-                      { 'bg-primaryBgDark': variant === 'dark' },
-                    )}
-                  >
-                    {link.children.map((subLink) => (
-                      <Link
-                        key={subLink.path}
-                        href={subLink.path}
-                        onClick={() => setOpenDesktopDropdown(null)}
-                        className='hover:bg-primary-400/10 block px-4 py-2 text-lg transition-colors'
-                      >
-                        <Typography
-                          variant='p'
-                          className={cn(
-                            'font-advisor text-text-primary-light hover:text-primary-accent transition-colors',
-                            { 'text-text-primary-dark': variant === 'dark' },
-                          )}
+                  <div className='absolute top-full left-0 z-40 pt-2'>
+                    <div
+                      className={cn(
+                        'bg-primary-100 border-primary-400/15 min-w-56 rounded-md border py-2 shadow-lg',
+                        { 'bg-primaryBgDark': variant === 'dark' },
+                      )}
+                    >
+                      {link.children.map((subLink) => (
+                        <Link
+                          key={subLink.path}
+                          href={subLink.path}
+                          onClick={() => setOpenDesktopDropdown(null)}
+                          className='hover:bg-primary-400/10 block px-4 py-2 text-lg transition-colors'
                         >
-                          {subLink.title}
-                        </Typography>
-                      </Link>
-                    ))}
+                          <Typography
+                            variant='p'
+                            className={cn(
+                              'font-advisor text-text-primary-light hover:text-primary-accent transition-colors',
+                              { 'text-text-primary-dark': variant === 'dark' },
+                            )}
+                          >
+                            {subLink.title}
+                          </Typography>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
