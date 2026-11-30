@@ -19,6 +19,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
   const { showMenu, toggle, navbarData } = context
   const [isNavDown, setIsNavDown] = useState(true)
   const [scrollPos, setScrollPos] = useState(0)
+  const [openDesktopDropdown, setOpenDesktopDropdown] = useState<string | null>(null)
 
   const isNavBellow = () => {
     if (!isBrowser()) return false
@@ -97,20 +98,86 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
           )}
         </Link>
         <div className='hidden xl:flex xl:items-center xl:justify-center xl:gap-5 xl:py-5 xl:pr-5'>
-          {pageLinks.map(link => (
-            <Link key={link.path} href={link.path}>
-              <Typography
-                variant='p'
-                className={cn(
-                  'group font-advisor text-text-primary-light relative text-2xl font-normal transition-colors duration-300 hover:text-slate-900',
-                  { 'text-text-primary-dark': variant === 'dark' },
-                )}
+          {pageLinks.map((link) => {
+            const hasChildren = Boolean(link.children?.length)
+
+            if (!hasChildren && link.path) {
+              return (
+                <Link key={link.title} href={link.path}>
+                  <Typography
+                    variant='p'
+                    className={cn(
+                      'group font-advisor text-text-primary-light relative text-2xl font-normal transition-colors duration-300 hover:text-slate-900',
+                      { 'text-text-primary-dark': variant === 'dark' },
+                    )}
+                  >
+                    {link.title}
+                    <span className='bg-primary-accent absolute inset-x-0 -bottom-px h-0.5 opacity-0 transition group-hover:opacity-100' />
+                  </Typography>
+                </Link>
+              )
+            }
+
+            const isOpen = openDesktopDropdown === link.title
+
+            return (
+              <div
+                key={link.title}
+                className='relative'
+                onMouseEnter={() => setOpenDesktopDropdown(link.title)}
+                onMouseLeave={() => setOpenDesktopDropdown(null)}
               >
-                {link.title}
-                <span className='absolute inset-x-0 -bottom-px h-0.5 bg-primary-accent opacity-0 transition group-hover:opacity-100'></span>
-              </Typography>
-            </Link>
-          ))}
+                <button
+                  type='button'
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenDesktopDropdown(isOpen ? null : link.title)}
+                  className={cn(
+                    'group font-advisor text-text-primary-light relative flex items-center gap-1.5 text-2xl font-normal transition-colors duration-300 hover:text-slate-900',
+                    { 'text-text-primary-dark': variant === 'dark' },
+                  )}
+                >
+                  <span>{link.title}</span>
+                  <span
+                    className={cn(
+                      'text-sm transition-transform duration-200',
+                      { 'rotate-180': isOpen },
+                    )}
+                  >
+                    ▾
+                  </span>
+                  <span className='bg-primary-accent absolute inset-x-0 -bottom-px h-0.5 opacity-0 transition group-hover:opacity-100' />
+                </button>
+
+                {isOpen && link.children && (
+                  <div
+                    className={cn(
+                      'bg-primary-100 border-primary-400/15 absolute top-full left-0 z-40 mt-2 min-w-56 rounded-md border py-2 shadow-lg',
+                      { 'bg-primaryBgDark': variant === 'dark' },
+                    )}
+                  >
+                    {link.children.map((subLink) => (
+                      <Link
+                        key={subLink.path}
+                        href={subLink.path}
+                        onClick={() => setOpenDesktopDropdown(null)}
+                        className='hover:bg-primary-400/10 block px-4 py-2 text-lg transition-colors'
+                      >
+                        <Typography
+                          variant='p'
+                          className={cn(
+                            'font-advisor text-text-primary-light hover:text-primary-accent transition-colors',
+                            { 'text-text-primary-dark': variant === 'dark' },
+                          )}
+                        >
+                          {subLink.title}
+                        </Typography>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
       </nav>
       {/* on mobile show hamburger menu */}

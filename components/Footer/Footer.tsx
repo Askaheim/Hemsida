@@ -54,12 +54,22 @@ const Footer = ({ socialMediaData, variant = 'light' }: { socialMediaData: Socia
     throw new Error('Menu must be used within a MenuContextProvider')
   }
 
+  const sitemapLinks = pageLinks.flatMap((link) => {
+    if (link.children?.length) {
+      return link.children.map((subLink) => ({
+        title: subLink.title,
+        path: subLink.path,
+      }))
+    }
+    return link.path ? [{ title: link.title, path: link.path }] : []
+  })
+
 
   const footerData = {
     sections: [
       {
         sectionTitle: 'Sajtkarta',
-        links: pageLinks.map((link) => ({ title: link.title, path: link.path })),
+        links: sitemapLinks,
       },
       {
         sectionTitle: 'Policys',
