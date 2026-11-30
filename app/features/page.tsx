@@ -9,9 +9,7 @@ import { GET_FEATURES } from '@/queries'
 import { DataProps } from '@/utils/globalTypes'
 import { Metadata } from 'next'
 import { draftMode } from 'next/headers'
-import ImageCarousel from '@/components/Carousel/Carousel'
-import { JobProps } from './features.types'
-import Typography from '@/components/Typography/Typography'
+
 
 
 export const metadata: Metadata = {
@@ -43,7 +41,7 @@ const Features = async () => {
     }))
     ?.sort((a, b) => a.order - b.order)
 
-  const jobs = data?.oldJobsCollection?.items
+
 
   return (
     <main className="bg-primaryBgLight dark:bg-primaryBgDark">
@@ -74,27 +72,7 @@ const Features = async () => {
               ))}
           </div>
 
-          <div className=''>
-            <Typography variant='h2' className='font-advisor font-extrabold dark:text-text-primary-dark light:text-text-primary-light' >
-              Tidigare arbeten
-            </Typography>
 
-            <div className='mt-6 md:mt-10 flex flex-col gap-16'>
-              {jobs.map((job: JobProps, idx: number) => {
-
-                const carouselImages = job.jobImagesCollection?.items || [];
-
-                return (
-                  <div key={idx} className="w-full flex flex-col gap-8 border-b border-gray-100 pb-12 last:border-0">
-
-                    <div className="w-full">
-                      <ImageCarousel images={carouselImages} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </section>
     </main>

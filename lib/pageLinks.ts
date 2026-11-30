@@ -55,7 +55,7 @@ const pageLinks: PageLinkItem[] = [
     children: [
       {
         title: 'Skorsten & Murstock',
-        path: '/features',
+        path: '/chimneys',
       },
       {
         title: 'Kakelugnar',
@@ -63,7 +63,7 @@ const pageLinks: PageLinkItem[] = [
       },
       {
         title: 'Övriga Tjänster',
-        path: '/other',
+        path: '/features',
       },
     ],
   },

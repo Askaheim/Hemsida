@@ -12,8 +12,29 @@ import PageTitle from '@/components/PageTitle/PageTitle'
 import previewClient from '@/lib/previewClient'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { richTextOptions } from '@/components/RichTextOptions/RichTextOptions'
-
 import TextBlock from '@/components/TextSections/TextSections'
+import ImageCarousel from '@/components/Carousel/Carousel'
+import Typography from '@/components/Typography/Typography'
+import { Document as RichTextDocument } from '@contentful/rich-text-types'
+
+
+export type JobProps = {
+  _id: string
+  jobTitle: string
+  jobDescription: {
+    json: RichTextDocument
+  }
+  jobImagesCollection: {
+    items: {
+      url: string
+      description: string
+
+    }[]
+  }
+  clientQuote: {
+    json: RichTextDocument
+  }
+}
 
 export const metadata: Metadata = {
   title: 'About page',
@@ -41,6 +62,8 @@ const About = async () => {
 
   const coworkerSection = (data?.coworkersCollection?.items ??
     []) as coworkerBlockProps[]
+
+  const jobs = data?.oldJobsCollection?.items
   return (
     <main className="bg-primaryBgLight dark:bg-primaryBgDark">
       <Menu withBg={true} />
@@ -140,6 +163,30 @@ const About = async () => {
               </div>
             ))}
           </div>
+
+
+          <div className=''>
+            <Typography variant='h2' className='font-advisor font-extrabold dark:text-text-primary-dark light:text-text-primary-light' >
+              Tidigare arbeten
+            </Typography>
+
+            <div className='mt-6 md:mt-10 flex flex-col gap-16'>
+              {jobs.map((job: JobProps, idx: number) => {
+
+                const carouselImages = job.jobImagesCollection?.items || [];
+
+                return (
+                  <div key={idx} className="w-full flex flex-col gap-8 border-b border-gray-100 pb-12 last:border-0">
+
+                    <div className="w-full">
+                      <ImageCarousel images={carouselImages} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
 
 
         </div>

@@ -40,5 +40,26 @@ export const GET_ABOUT = gql`
       }
     }
   }
+    oldJobsCollection(limit: 10, preview: $preview) {
+    items {
+    _id
+      sys {
+        id
+      }
+      jobTitle
+      jobDescription {
+        json
+      }
+      jobImagesCollection {
+        items {
+          url
+          description
+        }
+      }
+      clientQuote {
+        json
+      }
+    }
+  }
 }
 `

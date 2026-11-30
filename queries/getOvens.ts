@@ -12,12 +12,15 @@ query getServiceData($preview: Boolean) {
       sectionText {
         json
       }
-      sectionImage {
-        url
-        sys {
-          id
+      sectionImageCollection {
+        items {
+          _id
+          url
+          sys {
+            id
+          }
+          description
         }
-        description
       }
       order
       centerTextsection

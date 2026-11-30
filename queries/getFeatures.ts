@@ -22,27 +22,6 @@ export const GET_FEATURES = gql`
       order
       centerTextsection
     }
-  }
-  oldJobsCollection(limit: 10, preview: $preview) {
-    items {
-    _id
-      sys {
-        id
-      }
-      jobTitle
-      jobDescription {
-        json
-      }
-      jobImagesCollection {
-        items {
-          url
-          description
-        }
-      }
-      clientQuote {
-        json
-      }
-    }
-  }
+  }  
 }
 `

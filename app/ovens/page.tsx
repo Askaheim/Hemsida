@@ -1,16 +1,15 @@
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
-import CenterTextBlock from '@/components/TextSections/CenterTextSection'
-import { BlockProps } from '@/components/TextSections/TextSection.types'
-import TextBlock from '@/components/TextSections/TextSections'
+import {
+    MultiImageBlockProps,
+    MultiImageCenterTextBlock,
+    MultiImageTextBlock,
+} from '@/components/TextSections/MultiImageTextSections'
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
 import { GET_OVENS } from '@/queries'
-import { DataProps } from '@/utils/globalTypes'
 import { Metadata } from 'next'
 import { draftMode } from 'next/headers'
-
-
 
 export const metadata: Metadata = {
     title: 'Kakelugnar',
@@ -28,52 +27,50 @@ const Ovens = async () => {
         },
     })
 
-    const featuresData: DataProps[] = data?.tileovenspageTextSectionsCollection?.items
-    const mappedFeaturesData: BlockProps[] = featuresData
-        ?.map(section => ({
+    const ovensData = data?.tileovenspageTextSectionsCollection?.items ?? []
+
+    const mappedOvensData: MultiImageBlockProps[] = [...ovensData]
+        .map((section) => ({
             _id: section._id,
             sectionTitle: section.sectionTitle,
             sectionText: section.sectionText,
-            sectionImage: section.sectionImage,
-            order: section.order, // keep the order for layout purposes
-            sys: section.sys, // keep sys for Contentful Live Preview
-            centerTextsection: section.centerTextsection
+            sectionImages: section.sectionImageCollection?.items ?? [],
+            order: section.order,
+            sys: section.sys,
+            centerTextsection: section.centerTextsection,
         }))
-        ?.sort((a, b) => a.order - b.order)
-
-
+        .sort((a, b) => a.order - b.order)
 
     return (
-        <main className="bg-primaryBgLight dark:bg-primaryBgDark">
+        <main className='bg-primaryBgLight dark:bg-primaryBgDark'>
             <Menu withBg={true} />
-            <section className=" relative z-10 min-h-screen  ">
-                <div className="mx-auto mt-20 md:py-12 px-6 md:px-12">
+            <section className='relative z-10 min-h-screen'>
+                <div className='mx-auto mt-20 px-6 md:px-12 md:py-12'>
                     <PageTitle>Kakelugnar</PageTitle>
-                    <div className='flex flex-col py-6 '>
-                        {mappedFeaturesData &&
-                            mappedFeaturesData.map(block => (
-                                block.centerTextsection === true ? (
-                                    <CenterTextBlock
-                                        key={block.sys?.id ?? block.order}
-                                        className='py-8 lg:py-10'
-                                        block={block}
-                                        showImage={true}
-
-                                    />
-                                ) : (
-                                    <TextBlock.Section
-                                        key={block.sys?.id ?? block.order}
-                                        className={'my-12'}
-                                        reverse={block.order % 2 === 0 ? true : false}
-                                    >
-                                        <TextBlock block={block} showImage={true} />
-                                    </TextBlock.Section>
-                                )
-                            ))}
+                    <div className='flex flex-col py-6'>
+                        {mappedOvensData.map((block) =>
+                            block.centerTextsection === true ? (
+                                <MultiImageCenterTextBlock
+                                    key={block.sys?.id ?? block.order}
+                                    className='py-8 lg:py-10'
+                                    block={block}
+                                    showImage={true}
+                                />
+                            ) : (
+                                <MultiImageTextBlock.Section
+                                    key={block.sys?.id ?? block.order}
+                                    className='my-12'
+                                    reverse={block.order % 2 === 0}
+                                >
+                                    <MultiImageTextBlock block={block} showImage={true} />
+                                </MultiImageTextBlock.Section>
+                            ),
+                        )}
                     </div>
                 </div>
             </section>
         </main>
     )
 }
+
 export default Ovens
