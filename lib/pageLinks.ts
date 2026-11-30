@@ -13,8 +13,12 @@ const pageLinks: PageLinkProps = [
     path: '/features',
   },
   {
-    title: 'Kakelugn',
+    title: 'Kakelugnar',
     path: '/ovens',
+  },
+  {
+    title: 'Övriga Tjänster',
+    path: '/other',
   },
   {
     title: 'Om oss',

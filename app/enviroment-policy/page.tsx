@@ -1,5 +1,6 @@
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
+import { embeddedRichTextOptions } from '@/components/RichTextOptions/EmbeddedRichTextOptions'
 import { richTextOptions } from '@/components/RichTextOptions/RichTextOptions'
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
@@ -17,7 +18,7 @@ const policy = async () => {
         query: GET_INTEGRETY_POLICY,
         variables: {
             preview: isEnabled,
-            title: 'Miljö',
+            title: 'Kvalitet och miljöpolicy',
         },
     })
 
@@ -39,7 +40,42 @@ const policy = async () => {
                     >
                         {documentToReactComponents(
                             policyContent[0].policyText.json,
-                            richTextOptions,
+                            embeddedRichTextOptions({
+                                renderEmbeddedEntry: (node) => {
+                                    const entryId = node.data.target?.sys?.id
+
+                                    const embeddedEntry =
+                                        policyContent[0].policyText.links.entries.block.find(
+                                            (entry: any) => entry.sys.id === entryId
+                                        )
+
+                                    if (!embeddedEntry) return null
+
+                                    switch (embeddedEntry.__typename) {
+                                        case 'IntegretyPolicy':
+                                            return (
+                                                <details
+                                                    key={embeddedEntry.sys.id}
+                                                    className='my-6 rounded-lg border border-gray-300 p-4'
+                                                >
+                                                    <summary className='cursor-pointer font-semibold'>
+                                                        {embeddedEntry.policyTitle}
+                                                    </summary>
+
+                                                    <div className='mt-4'>
+                                                        {documentToReactComponents(
+                                                            embeddedEntry.policyText.json,
+                                                            richTextOptions
+                                                        )}
+                                                    </div>
+                                                </details>
+                                            )
+
+                                        default:
+                                            return null
+                                    }
+                                },
+                            })
                         )}
                     </article>
                 )}

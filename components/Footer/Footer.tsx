@@ -64,10 +64,9 @@ const Footer = ({ socialMediaData, variant = 'light' }: { socialMediaData: Socia
       {
         sectionTitle: 'Policys',
         links: [
-          { title: 'Integritetspolicy', path: '/integrety-policy' },
+          { title: 'Kvalitets & Miljöpolicy', path: '/enviroment-policy' },
           { title: 'Cookiepolicy', path: '/cookiepolicy' },
           { title: 'Användarvillkor', path: '/tos' },
-          { title: 'Miljöpolicy', path: '/enviroment-policy' }
         ],
       },
       {

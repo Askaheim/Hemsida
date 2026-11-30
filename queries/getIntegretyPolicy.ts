@@ -5,7 +5,7 @@ query getPolicyData($preview: Boolean, $title: String!) {
   integretyPolicyCollection(
     limit: 1
     preview: $preview
-    where: { policyTitle_contains: $title }
+    where: {policyTitle_contains: $title}
   ) {
     items {
       _id
@@ -15,6 +15,22 @@ query getPolicyData($preview: Boolean, $title: String!) {
       policyTitle
       policyText {
         json
+        links {
+          entries {
+            block {
+              sys {
+                id
+              }
+              __typename
+              ... on IntegretyPolicy {
+                policyTitle
+                policyText {
+                  json
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

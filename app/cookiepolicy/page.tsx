@@ -1,14 +1,14 @@
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
 import Typography from '@/components/Typography/Typography'
-/* import apolloClient from '@/lib/apolloClient'
+import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
-import { draftMode } from 'next/headers' */
+import { draftMode } from 'next/headers'
 import Image from 'next/image'
 
 const policy = async () => {
-    /* const { isEnabled } = await draftMode()
-    const client = isEnabled ? previewClient : apolloClient */
+    const { isEnabled } = await draftMode()
+    const client = isEnabled ? previewClient : apolloClient
 
 
     return (
