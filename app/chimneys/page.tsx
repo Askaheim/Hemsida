@@ -32,7 +32,7 @@ export type BlockProps = {
 
 export const metadata: Metadata = {
     title: 'Chimneys',
-    description: `Skorstenar & Murbruk`,
+    description: `Murbruk & Skorstenar`,
 }
 
 const Chimneys = async () => {
