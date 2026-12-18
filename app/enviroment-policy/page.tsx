@@ -9,7 +9,6 @@ import { ContentfulLivePreview } from '@contentful/live-preview'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { draftMode } from 'next/headers'
 
-
 const policy = async () => {
     const { isEnabled } = await draftMode()
     const client = isEnabled ? previewClient : apolloClient
@@ -25,9 +24,9 @@ const policy = async () => {
     const policyContent = data?.integretyPolicyCollection?.items
 
     return (
-        <>
+        <div className='min-h-screen bg-primaryBgLight text-gray-900 dark:bg-primaryBgDark dark:text-gray-100'>
             <Menu />
-            <main className='section-contain mt-20 min-h-screen max-w-5xl'>
+            <main className='section-contain mt-20 max-w-5xl'>
                 <PageTitle>{policyContent[0].policyTitle}</PageTitle>
                 {policyContent && (
                     <article
@@ -56,7 +55,7 @@ const policy = async () => {
                                             return (
                                                 <details
                                                     key={embeddedEntry.sys.id}
-                                                    className='my-6 rounded-lg border border-gray-300 p-4'
+                                                    className='my-6 rounded-lg border border-gray-300 p-4 dark:border-gray-700'
                                                 >
                                                     <summary className='cursor-pointer font-semibold'>
                                                         {embeddedEntry.policyTitle}
@@ -80,7 +79,7 @@ const policy = async () => {
                     </article>
                 )}
             </main>
-        </>
+        </div>
     )
 }
 export default policy
