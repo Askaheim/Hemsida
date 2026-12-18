@@ -48,7 +48,7 @@ const Features = async () => {
       <Menu withBg={true} />
       <section className=" relative z-10 min-h-screen  ">
         <div className="mx-auto mt-20 md:py-12 px-6 md:px-12">
-          <PageTitle>Våra tjänster</PageTitle>
+          <PageTitle>Övriga tjänster</PageTitle>
           <div className='flex flex-col py-6 '>
             {mappedFeaturesData &&
               mappedFeaturesData.map(block => (
