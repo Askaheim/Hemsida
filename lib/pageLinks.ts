@@ -58,7 +58,7 @@ const pageLinks: PageLinkItem[] = [
         path: '/ovens',
       },
       {
-        title: 'Murstock & Skorstenar',
+        title: 'Murstock & Skorsten',
         path: '/chimneys',
       },
       {

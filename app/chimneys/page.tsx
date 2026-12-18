@@ -65,7 +65,7 @@ const Chimneys = async () => {
             <Menu withBg={true} />
             <section className=" relative z-10 min-h-screen  ">
                 <div className="mx-auto mt-20 md:py-12 px-6 md:px-12">
-                    <PageTitle>Murstock och skorstenar</PageTitle>
+                    <PageTitle>Murstock och skorsten</PageTitle>
                     <div className='flex flex-col py-6'>
                         {mappedChimneyData.map((block) =>
                             block.centerTextsection === true ? (
