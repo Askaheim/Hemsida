@@ -165,7 +165,7 @@ const About = async () => {
           </div>
 
 
-          <div className=''>
+          {/*   <div className=''>
             <Typography variant='h2' className='font-advisor font-extrabold dark:text-text-primary-dark light:text-text-primary-light' >
               Tidigare arbeten
             </Typography>
@@ -185,7 +185,7 @@ const About = async () => {
                 );
               })}
             </div>
-          </div>
+          </div> */}
 
 
 
