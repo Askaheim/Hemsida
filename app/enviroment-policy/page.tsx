@@ -33,7 +33,7 @@ const policy = async () => {
                         {...ContentfulLivePreview.getProps({
                             entryId: policyContent[0]?.sys?.id,
                             fieldId: 'policy',
-                            locale: 'sv-SE',
+                            locale: 'en-US',
                         })}
                         className='px-4 py-16 md:py-32'
                     >

@@ -38,20 +38,20 @@ export const MultiImageCenterTextBlock: React.FC<MultiImageTextBlockComponentPro
     return (
         <div
             className={cn(
-                'flex w-full flex-col items-center justify-center gap-8 pt-20 pb-12 md:gap-10 lg:gap-12',
+                'flex flex-col items-center justify-center gap-8 pt-20 pb-12 md:gap-10 lg:gap-12',
                 className,
             )}
             {...props}
         >
-            <div className='text-primaryText flex flex-col gap-6'>
+            <div className='text-primaryText flex w-full flex-col gap-6 wrap-break-word'>
                 <Typography
                     {...ContentfulLivePreview.getProps({
                         entryId: block.sys?.id ?? '',
                         fieldId: 'sectionTitle',
-                        locale: 'sv-SE',
+                        locale: 'us-EN',
                     })}
                     variant='h2'
-                    className='font-advisor dark:text-text-primary-dark light:text-text-primary-light text-center font-normal'
+                    className='font-advisor dark:text-text-primary-dark light:text-text-primary-light wrap-break-word hyphens-auto text-center font-normal'
                 >
                     {block.sectionTitle}
                 </Typography>
@@ -59,7 +59,7 @@ export const MultiImageCenterTextBlock: React.FC<MultiImageTextBlockComponentPro
                     {...ContentfulLivePreview.getProps({
                         entryId: block.sys?.id ?? '',
                         fieldId: 'sectionText',
-                        locale: 'sv-SE',
+                        locale: 'us-EN',
                     })}
                     className='font-poppins dark:text-text-primary-dark light:text-text-primary-light flex flex-col gap-4 text-center text-xl font-normal'
                 >
@@ -114,7 +114,7 @@ export const MultiImageTextBlock: React.FC<MultiImageTextBlockComponentProps> & 
                         locale: 'sv-SE',
                     })}
                     variant='h2'
-                    className='font-advisor dark:text-text-primary-dark light:text-text-primary-light'
+                    className='font-advisor dark:text-text-primary-dark light:text-text-primary-light wrap-break-word'
                 >
                     {block.sectionTitle}
                 </Typography>

@@ -2,7 +2,7 @@
 
 import { styles } from '@/utils/styles'
 import { cn } from '@/utils/utils'
-// import emailjs from '@emailjs/browser'
+import emailjs from '@emailjs/browser'
 import { motion } from 'framer-motion'
 import { ChangeEvent, FormEvent, useRef, useState } from 'react'
 import Button from '../Button/Button'
@@ -33,33 +33,30 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
     setLoading(true)
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: form.from,
-          email: form.email,
+      const result = await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        {
+          from_name: form.from,
+          from_email: form.email,
+          to_name: formData.receiverName,
+          to_email: formData.receiverEmail,
           message: form.message,
-          receiverName: formData.receiverName,
-          receiverEmail: formData.receiverEmail,
-        }),
-      })
+        },
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      )
 
-      const data = await res.json()
-
-      if (res.ok && data.success) {
-        // NU är det en riktig succé!
-        alert(`${formData.feedback}`)
-        setForm({ from: '', email: '', message: '' })
-      } else {
-        // Om servern svarade med t.ex. status 400 eller 500
-        console.error('Servern returnerade ett fel:', data.error)
-        alert('Kunde inte skicka meddelandet. Försök igen senare.')
+      if (result.status === 200) {
+        alert(formData.feedback)
+        setForm({
+          from: '',
+          email: '',
+          message: '',
+        })
       }
     } catch (error) {
-      // Om det blev nätverksfel eller liknande
-      console.error('Nätverksfel:', error)
-      alert('Ett oväntat fel uppstod.')
+      console.error('EmailJS error:', error)
+      alert('Kunde inte skicka meddelandet. Försök igen senare.')
     } finally {
       setLoading(false)
     }
@@ -101,7 +98,7 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
               value={form.from}
               onChange={handleChange}
               placeholder='Skriv ditt namn här'
-              className='bg-primaryBgLight placeholder:text-primary-300 text-text-primary-dark rounded-lg border-none px-6 py-4 font-medium outline-none'
+              className='bg-primaryBgLight placeholder:text-primary-300 text-text-primary-light rounded-lg border-none px-6 py-4 font-medium outline-none'
             />
           </label>
           <label className='flex flex-col'>
@@ -114,7 +111,7 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
               value={form.email}
               onChange={handleChange}
               placeholder='Skriv din email här'
-              className='bg-primaryBgLight placeholder:text-primary-300 text-text-primary-dark rounded-lg border-none px-6 py-4 font-medium outline-none'
+              className='bg-primaryBgLight placeholder:text-primary-300  text-text-primary-light  rounded-lg border-none px-6 py-4 font-medium outline-none'
             />
           </label>
           <label className='flex flex-col'>
