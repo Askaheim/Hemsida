@@ -35,7 +35,7 @@ const policy = async () => {
                             fieldId: 'policy',
                             locale: 'sv-SE',
                         })}
-                        className='my-16 px-4 md:my-32'
+                        className='px-4 py-16 md:py-32'
                     >
                         {documentToReactComponents(
                             policyContent[0].policyText.json,
