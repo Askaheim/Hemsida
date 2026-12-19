@@ -59,7 +59,7 @@ const TextBlock: React.FC<TextBlockProps> & {
             locale: 'sv-SE',
           })}
           variant='h2'
-          className='font-advisor dark:text-text-primary-dark light:text-text-primary-light'
+          className='font-advisor dark:text-text-primary-dark light:text-text-primary-light wrap-break-word'
         >
           {block.sectionTitle}
         </Typography>
